@@ -1,0 +1,341 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f0f0;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ===== Barra superior oscura ===== */
+.top-bar {
+  background-color: #4a5568; /* fondo oscuro */
+  color: #e0e0e0;         /* texto claro */
+  text-align: left;
+  padding: 8px 20px;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #555;
+}
+
+.top-bar-url {
+  font-weight: 300;
+  word-break: break-all;
+}
+
+/* ===== Cabecera principal ===== */
+.cabecera {
+  background-color: #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  padding: 20px 30px;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #ccc;
+}
+
+.logo {
+  width: 50px;          /* o el tamaño que prefieras */
+  height: 50px;
+  object-fit: contain;  /* para que la imagen se ajuste sin deformarse */
+  /* Si quieres que el logo sea circular como antes, añade: */
+  border-radius: 50%;
+}
+
+.cabecera-centro {
+  text-align: center;
+}
+
+.nombre-blog {
+  font-weight: 300;
+  font-size: 1.8rem;
+  color: #4a4a4a;
+  margin: 0;
+}
+
+/* Indicador de estado de Firebase */
+.firebase-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  background-color: #ccc; /* gris (cargando) */
+}
+
+.firebase-status.conectado .status-dot {
+  background-color: #8bc34a; /* verde suave */
+}
+.firebase-status.error .status-dot {
+  background-color: #e57373; /* rojo suave */
+}
+.firebase-status.cargando .status-dot {
+  background-color: #ccc;
+}
+
+/* ===== Contenido principal ===== */
+.contenedor {
+  display: flex;
+  flex: 1;
+  padding: 20px;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.entradas {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.tarjeta {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s;
+}
+
+.tarjeta:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+/* Tarjeta destacada */
+.tarjeta.destacada {
+  border-left: 4px solid #7b9eb3;
+  background-color: #fafafa;
+}
+
+.tarjeta .fecha {
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+.tarjeta .contenido-texto {
+  white-space: pre-wrap;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  color: #555;
+}
+
+.tarjeta .acciones {
+  display: flex;
+  gap: 10px;
+}
+
+.acciones button {
+  background: none;
+  border: 1px solid #ccc;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.acciones button:hover {
+  border-color: #7b9eb3;
+  color: #7b9eb3;
+}
+
+/* Modo edición */
+.editando .contenido-texto {
+  display: none;
+}
+
+.campo-edicion {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editando .campo-edicion {
+  display: flex;
+}
+
+.campo-edicion textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.campo-edicion input[type="date"] {
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.campo-edicion .botones-edicion {
+  display: flex;
+  gap: 8px;
+}
+
+/* Sidebar */
+.sidebar {
+  flex: 1;
+}
+
+.nueva-entrada {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nueva-entrada h2 {
+  font-weight: 400;
+  color: #4a4a4a;
+  margin-bottom: 5px;
+}
+
+.nueva-entrada label {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.nueva-entrada input,
+.nueva-entrada textarea {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+  width: 100%;
+}
+
+#btnPublicar {
+  background-color: #7b9eb3;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+#btnPublicar:hover {
+  background-color: #6a8a9e;
+}
+
+.tarjeta .hora {
+  color: #aaa;
+  font-size: 0.85rem;
+}
+
+.subtitulo-ultimos {
+  font-weight: 800;
+  color: #4a4a4a;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+  padding-bottom: 5px;
+  border-bottom-color: #cbd5e0;
+}
+
+/* ===== Footer ===== */
+.pie-pagina {
+  background-color: #4a5568;      /* mismo gris claro que la cabecera, o elige otro */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;    /* alineado a la izquierda */
+  gap: 15px;
+  padding: 20px 30px;
+  border-top: 1px solid #ccc;
+  margin-top: auto;               /* empuja el footer al fondo si la página es corta */
+}
+
+.logo-footer {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 50%;   /* opcional, igual que el logo principal */
+}
+
+.texto-footer {
+  font-size: 1rem;
+  font-weight: 300;
+  color: #ffffff;
+}
+
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .top-bar {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+
+  .cabecera {
+    flex-direction: column;
+    text-align: center;
+    padding: 15px 20px;
+    gap: 10px;
+  }
+
+  .nombre-blog {
+    font-size: 1.5rem;
+  }
+
+  .contenedor {
+    flex-direction: column;
+    padding: 12px;
+    gap: 15px;
+  }
+
+  .nueva-entrada {
+    padding: 15px;
+  }
+
+  .tarjeta {
+    padding: 12px;
+  }
+
+  .acciones button {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+  }
+
+  #btnPublicar {
+    padding: 12px;
+    font-size: 1rem;
+  }
+
+  .firebase-status {
+    justify-content: center;
+  }
+  .top-bar,.top-bar-url{
+    text-align: center;
+  }
+  
+  .subtitulo-ultimos{
+    text-align: center;
+  }
+}

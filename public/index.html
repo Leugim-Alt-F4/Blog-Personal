@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Blog Personal</title>
+    <!-- Favicon inline (SVG) -->
+    <link rel="icon" type="image/png" href="Imagen/logo.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Barra superior oscura con la URL -->
+    <div class="top-bar">
+        <span class="top-bar-url">web-mi-blog-personal.web.app</span>
+    </div>
+
+    <!-- Cabecera principal -->
+    <header class="cabecera">
+        <!-- Logo SVG inline -->
+        <img src="Imagen/logo.png" alt="Logo" class="logo">
+        <div class="cabecera-centro">
+            <h1 class="nombre-blog">Miguel</h1>
+            <div id="firebaseStatus" class="firebase-status">
+                <span class="status-dot"></span>
+                <span class="status-text">Verificando conexión…</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="contenedor">
+        <main class="entradas" id="entradasContainer">
+            <!-- Las tarjetas se insertan aquí -->
+        </main>
+
+        <aside class="sidebar">
+            <div class="nueva-entrada">
+                <h2>Mi Blog Personal</h2>
+                <label for="fechaInput">Fecha</label>
+                <input type="date" id="fechaInput">
+                <label for="contenidoInput">¿Qué tal el día?</label>
+                <textarea id="contenidoInput" rows="4" placeholder="Escribe algo..."></textarea>
+                <button id="btnPublicar">Publicar</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Firebase SDKs (compat) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+<footer class="pie-pagina">
+    <!-- Logo SVG (el mismo que usas en la cabecera) -->
+        <img src="Imagen/logo.png" alt="Logo" class="logo">
+    <span class="texto-footer">Mi foro personal</span>
+</footer>
+
+</html>
